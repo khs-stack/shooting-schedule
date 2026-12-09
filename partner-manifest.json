@@ -1,0 +1,16 @@
+{
+  "name": "메뉴잇 파트너",
+  "short_name": "메뉴잇 파트너",
+  "description": "배정받은 매장 확인 · 방문 날짜 · 완료 서명 · 정산",
+  "id": "./partner.html",
+  "start_url": "./partner.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b2029",
+  "theme_color": "#1b2029",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

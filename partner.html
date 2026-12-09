@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="메뉴잇 파트너">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="partner-manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <title>메뉴잇 파트너</title>
 <style>
@@ -98,6 +99,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .note.env{background:#f1f5fb}.note.env b{color:var(--sky)}
 .note.sp{background:#fff6e0}.note.sp b{color:var(--amber)}
 .note.cx{background:var(--alert-soft)}.note.cx b{color:var(--alert)}
+.howto{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92em;line-height:1.5}
 .items{border:1px solid var(--line,#e5e7e1);border-radius:12px;overflow:hidden;font-size:.86em}
 .items .ih{display:flex;justify-content:space-between;padding:8px 12px;background:#f1f5fb;font-weight:700;font-size:.92em;color:var(--sky)}
 .items table{width:100%;border-collapse:collapse}.items td{padding:7px 12px;border-top:1px solid var(--line,#e5e7e1)}
@@ -732,6 +734,29 @@ async function saveReport(j, kind) {
 
 /* ───── ticket ───── */
 const mapUrl = (a) => "https://map.naver.com/p/search/" + encodeURIComponent(a);
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+/* 휴대폰이면 네이버 지도 앱을 먼저 열고, 앱이 없으면 웹 지도로 */
+function openNaverMap(a) {
+  const web = mapUrl(a);
+  if (!isMobile) return window.open(web, "_blank", "noopener");
+  let left = false; const onHide = () => { left = true; }; document.addEventListener("visibilitychange", onHide, { once: true });
+  location.href = "nmap://search?query=" + encodeURIComponent(a) + "&appname=" + encodeURIComponent(location.hostname || "menueat.partner");
+  setTimeout(() => { if (!left && !document.hidden) location.href = web; }, 1400);
+}
+/* 홈 화면 앱 설치 */
+let installEvt = null;
+const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; try { render(); } catch {} });
+window.addEventListener("appinstalled", () => { installEvt = null; try { toast("홈 화면에 설치했어요."); render(); } catch {} });
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("partner-sw.js").catch(() => {});
+function installBox() {
+  if (isStandalone()) return `<section class="set" style="margin-top:14px"><h3>앱 설치</h3><p class="foot" style="margin:0;text-align:left">홈 화면 앱으로 쓰는 중이에요.</p></section>`;
+  const how = installEvt ? `<button class="btn go sm" data-act="install">홈 화면에 앱 설치</button>`
+    : isIOS ? `<ol class="howto"><li>사파리에서 이 화면을 열어 주세요</li><li>아래쪽 <b>공유</b> 버튼(네모에 위 화살표)을 눌러 주세요</li><li><b>홈 화면에 추가</b> → <b>추가</b></li></ol>`
+    : `<ol class="howto"><li>크롬에서 이 화면을 열어 주세요</li><li>오른쪽 위 <b>⋮</b> 메뉴를 눌러 주세요</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 눌러 주세요</li></ol>`;
+  return `<section class="set" style="margin-top:14px"><h3>휴대폰 홈 화면에 앱으로 설치</h3>${how}<p class="foot" style="margin:6px 0 0;text-align:left">설치하면 바탕화면 아이콘으로 바로 열려요.</p></section>`;
+}
 const instLine = (j) => Object.entries(j.install_items || {}).filter(([, v]) => v && (v.qty || v.method)).map(([k, v]) => `${k} ${v.qty || ""}${v.method ? "(" + v.method + ")" : ""}`.trim()).join(" · ");
 function itemsBox(j) {
   const rows = Object.entries(j.install_items || {}).filter(([, v]) => v && (v.qty || v.method));
@@ -841,7 +866,7 @@ function ticket(j) {
       ${photoBox(j)}
       ${j.base_fee || j.extra_fee ? `<div class="fee"><span>${h(j.work_type || j.part)}${j.extra_fee ? `<small>추가 ${won(j.extra_fee)}${j.extra_note ? " · " + h(j.extra_note) : ""}</small>` : ""}${j.extra_claim && j.extra_claim !== j.extra_fee ? `<small style="color:var(--amber)">추가 요청 ${won(j.extra_claim)} · 확인 중</small>` : ""}</span><b>${won(feeOf(j))}</b></div>` : ""}
       <div class="quick">
-        ${j.store_address ? `<a href="${h(mapUrl(j.store_address))}" target="_blank" rel="noopener">${ic("map")}${h(PL("q.map"))}</a>` : `<button disabled>${ic("map")}주소 없음</button>`}
+        ${j.store_address ? `<a href="${h(mapUrl(j.store_address))}" target="_blank" rel="noopener" data-nmap="${h(j.store_address)}">${ic("map")}${h(PL("q.map"))}</a>` : `<button disabled>${ic("map")}주소 없음</button>`}
         ${telOf(j.contact_phone) ? `<a class="call" href="tel:${h(telOf(j.contact_phone))}">${ic("phone")}${h(PL("q.call"))}</a>` : `<button disabled>${ic("phone")}번호 없음</button>`}
         <button data-act="msg" data-k="${done ? "customer_done" : "customer_scheduled"}">${ic("chat")}${h(PL("q.msg"))}</button>
         ${j.locked ? `<button disabled>${ic("flag")}마감됨</button>` : `<button data-act="report">${ic("flag")}${h(PL("q.report"))}</button>`}
@@ -961,6 +986,7 @@ function viewSet() {
       <label>현재 비밀번호<input id="pw_old" type="password" autocomplete="current-password"></label>
       <label>새 비밀번호 (6자 이상)<input id="pw_new" type="password" autocomplete="new-password"></label>
       <button class="btn ghost sm" data-act="pwsave">비밀번호 바꾸기</button></section>
+    ${installBox()}
     <button class="btn danger" data-act="logout">로그아웃</button>
     <p class="foot">메뉴잇 파트너 · 마지막 갱신 ${new Date(S.loadedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })}</p>`;
 }
@@ -1020,6 +1046,7 @@ document.addEventListener("change", (e) => {
   if (t.dataset.chk) { const j = S.jobs.find((x) => x.id === t.dataset.chk); if (j) ckToggle(j, Number(t.dataset.i), t.checked); }
 });
 document.addEventListener("click", async (e) => {
+  const nm = e.target.closest("[data-nmap]"); if (nm && isMobile) { e.preventDefault(); return openNaverMap(nm.dataset.nmap); }
   const jr = e.target.closest("[data-jump]"); if (jr) { S.f.view = "card"; saveF(); render(); const el = document.querySelector(`.tk[data-id="${jr.dataset.jump}"]`); if (el) el.scrollIntoView({ block: "center" }); return; }
   const tab = e.target.closest("[data-tab]"); if (tab) { S.tab = tab.dataset.tab; render(); scrollTo(0, 0); return; }
   const fb = e.target.closest("[data-f]"); if (fb) { S.f[fb.dataset.f][fb.dataset.k] = fb.dataset.v; saveF(); render(); if (fb.dataset.keep) openFilter(fb.dataset.f); return; }
@@ -1031,6 +1058,7 @@ document.addEventListener("click", async (e) => {
   if (act === "scripts") return openScripts(null);
   if (act === "reload") { await load(); return toast("새로 불러왔어요."); }
   if (act === "logout") return logout();
+  if (act === "install") { if (installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); } return; }
   if (act === "fsheet") return openFilter(b.dataset.v);
   if (act === "freset") { const k = b.dataset.v; S.f[k] = { ...FDEF, range: S.f[k].range }; saveF(); render(); return openFilter(k); }
   if (act === "setsave") return saveSettings();
