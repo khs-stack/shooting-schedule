@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>신규 매장 영업 DB</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--main:#f26b1d;--main-d:#d4570f;--main-l:#fff1e8;--ink:#1b1b1b;--sub:#6b6b6b;--line:#e6e6e6;--soft:#f7f7f7;--r:10px;--font:"Pretendard",-apple-system,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 var(--font)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:1px solid var(--main);background:var(--main);color:#fff;border-radius:var(--r);padding:9px 14px;min-height:44px;font-weight:600}
+button.ghost{background:#fff;color:var(--main)}
+button:hover{background:var(--main-d);border-color:var(--main-d);color:#fff}
+input,select,textarea{border:1px solid var(--line);border-radius:var(--r);padding:9px 11px;min-height:44px;background:#fff;width:100%}
+textarea{min-height:80px;resize:vertical}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--main)}
+.top{max-width:1100px;margin:0 auto;padding:10px 14px 4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:21px;margin:0;flex:1 1 auto}
+.top h1 b{color:var(--main)}
+.top select{width:auto;flex:0 0 auto}
+.upd{color:var(--sub);font-size:14px;width:100%}
+.tabs{max-width:1100px;margin:0 auto;padding:0 14px;display:flex;gap:2px;flex-wrap:wrap}
+.tabs button{background:#fff;color:var(--sub);border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 10px}
+.tabs button.on{color:var(--main);border-bottom-color:var(--main)}
+.tabs button:hover{background:var(--soft);color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 14px 60px}
+section{display:none}section.on{display:block}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.sum{margin:12px 0 8px;font-size:17px;font-weight:700}
+.sum span{color:var(--main)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:6px}
+.card .n{font-size:18px;font-weight:700;line-height:1.3;display:flex;gap:8px;align-items:baseline}
+.card .n i{font-style:normal;margin-left:auto;color:var(--main);font-size:15px;white-space:nowrap}
+.meta{color:var(--sub);font-size:15px}
+.big{font-size:15px;font-weight:600}
+.tag{display:inline-block;font-size:13px;padding:2px 7px;border-radius:6px;background:var(--soft);margin-right:4px;font-weight:600}
+.tag.new{background:var(--main);color:#fff}.tag.chain{background:var(--main-l);color:var(--main-d)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row a.btn{flex:1 1 80px;white-space:nowrap;text-align:center;border:1px solid var(--main);border-radius:var(--r);padding:9px 6px;color:var(--main-d);font-weight:700;text-decoration:none;min-height:44px}
+.row a.btn.fill{background:var(--main);color:#fff}
+.row a.off{opacity:.4;pointer-events:none}
+.st-계약{border-left:5px solid #1a9a55}.st-제외{opacity:.55}
+.more{display:block;margin:14px auto 0}
+.empty{padding:40px 0;color:var(--sub);text-align:center}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px;display:grid;gap:10px}
+.box h2{font-size:18px;margin:0}
+label{font-size:14px;color:var(--sub);display:grid;gap:4px}
+.ok{color:#1a9a55;font-weight:700}.err{color:#c62828;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--sub);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+tr.click{cursor:pointer}tr.click:hover{background:var(--main-l)}
+.bar{height:12px;background:var(--main);border-radius:3px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>신규 매장 영업 DB <b id="total">0</b></h1>
+    <select id="sido" aria-label="시도"></select>
+    <div class="upd" id="upd">불러오는 중</div>
+  </div>
+  <nav class="tabs">
+    <button data-t="today" class="on">오늘 할 곳</button>
+    <button data-t="list">전체 목록</button>
+    <button data-t="area">지역 수요표</button>
+    <button data-t="set">설정</button>
+  </nav>
+</header>
+<div class="wrap">
+<section id="s-today" class="on">
+  <div class="sum">점수 높은 미접촉 매장 <span id="todayN">0</span>곳</div>
+  <div class="list" id="todayList"></div>
+</section>
+<section id="s-list">
+  <div class="filters">
+    <select id="fPeriod"></select>
+    <select id="fSgg"><option value="">전체 시군구</option></select>
+    <select id="fUptae"><option value="">전체 업종</option></select>
+    <select id="fSt"><option value="">전체 단계</option></select>
+    <select id="fChain"><option value="">체인 전체</option><option value="1">체인 의심만</option><option value="0">개인 매장만</option></select>
+    <select id="fSort"><option value="score">점수순</option><option value="date">최신 오픈순</option><option value="area">면적순</option></select>
+    <input id="fQ" placeholder="상호·주소 검색">
+  </div>
+  <div class="sum">조건 맞는 매장 <span id="cnt">0</span>곳</div>
+  <div class="list" id="list"></div>
+  <button class="ghost more" id="btnMore" hidden>더 보기</button>
+  <button class="ghost more" id="btnExport">이 목록 CSV 받기</button>
+</section>
+<section id="s-area">
+  <div class="filters"><select id="aPeriod"></select><select id="aScope"><option value="sido">선택한 시도의 시군구별</option><option value="all">전국 시도별</option></select></div>
+  <table style="margin-top:12px"><thead><tr><th>지역</th><th style="text-align:right">신규 오픈</th><th style="width:45%"></th></tr></thead><tbody id="areaT"></tbody></table>
+</section>
+<section id="s-set">
+  <div class="box">
+    <h2>공공데이터 인증키</h2>
+    <div id="keySt" class="meta">확인 중</div>
+    <label>공공데이터포털 마이페이지의 일반 인증키(Decoding)를 붙여넣는다<input id="keyIn" type="password" autocomplete="off"></label>
+    <button id="btnKey">인증키 등록</button>
+  </div>
+  <div class="box">
+    <h2>문자 문구</h2>
+    <label>{상호} 자리에 매장 이름이 들어간다<textarea id="setSms"></textarea></label>
+    <h2>업종 점수</h2>
+    <label>업종:점수 형식, 쉼표로 구분한다<textarea id="setUp"></textarea></label>
+    <h2>제외 업종</h2>
+    <label>쉼표로 구분한다<textarea id="setEx"></textarea></label>
+    <h2>체인 키워드</h2>
+    <label>상호에 이 말이 들어가면 체인으로 표시한다<textarea id="setChain"></textarea></label>
+    <h2>영업 단계</h2>
+    <label>첫 번째가 기본 단계다<textarea id="setSt"></textarea></label>
+    <div class="row">
+      <label style="flex:1">오늘 할 곳 개수<input id="setToday" type="number" min="1"></label>
+      <label style="flex:1">신규 표시 기간(일)<input id="setNew" type="number" min="1"></label>
+      <label style="flex:1">테이블 1개당 면적(㎡)<input id="setPer" type="number" min="1" step="0.5"></label>
+    </div>
+    <button id="btnSave">설정 저장</button>
+  </div>
+  <div class="box"><h2>수집 상태</h2><div class="meta" id="collect"></div></div>
+</section>
+</div>
+<script>
+{
+const SB='https://fqkwokupgcxvcjsbuupb.supabase.co',AK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxa3dva3VwZ2N4dmNqc2J1dXBiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNzAxODQsImV4cCI6MjEwNzY0NjE4NH0.Zi5lCR2LbSo4r03Y6-MobhT6A_-Z96ynec546CtxMlE';
+const H={apikey:AK,Authorization:'Bearer '+AK,'Content-Type':'application/json'};
+const $=id=>document.getElementById(id);
+const SKEY='menuit_leads2_set_v1';
+const DEF={sms:'안녕하세요, {상호} 사장님. 오픈 준비로 바쁘신 중에 연락드립니다. 메뉴잇 태블릿 메뉴판으로 주문·결제를 한 번에 해결하실 수 있습니다. 편하실 때 상담 가능하실까요? 메뉴잇 김형석 팀장',
+  up:{'식육(숯불구이)':30,'호프/통닭':25,'통닭(치킨)':25,'한식':25,'횟집':22,'중국식':20,'일식':20,'정종/대포집/소주방':20,'감성주점':18,'탕류(보신용)':15,'경양식':15,'냉면집':12,'외국음식전문점(인도,태국등)':12,'패밀리레스트랑':12,'기타':10,'분식':5,'김밥(도시락)':5,'패스트푸드':5},
+  ex:['까페','카페','뷔페','키즈카페','라이브카페','전통찻집','출장조리','이동조리'],
+  chain:['교촌','BBQ','bhc','굽네','처갓집','네네','본죽','김가네','한솥','맘스터치','롯데리아','버거킹','맥도날드','명륜진사갈비','하남돼지집','새마을식당','홍콩반점','역전할머니맥주','신전떡볶이','엽기떡볶이','두찜','지코바','60계','노랑통닭','투다리','국수나무','김밥천국','원할머니','놀부','채선당','육쌈냉면'],
+  st:['미접촉','연락함','상담','견적','계약','제외'],today:10,newDays:30,per:8,sido:'부산광역시'};
+let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem(SKEY)||'{}')}}catch(e){}
+const saveS=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
+const SIDO=['서울특별시','부산광역시','대구광역시','인천광역시','광주광역시','대전광역시','울산광역시','세종특별자치시','경기도','강원특별자치도','충청북도','충청남도','전북특별자치도','전라남도','경상북도','경상남도','제주특별자치도'];
+let rows=[],state=new Map(),view=[],shown=0;const PAGE=60;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const daysAgo=n=>{const d=today();d.setDate(d.getDate()-n);return ymd(d)};
+const fmt=n=>Number(n).toLocaleString('ko-KR');
+
+async function api(path,opt={}){const r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{...H,...(opt.headers||{})}});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));return r.status===204?null:r.json()}
+async function loadRows(){
+  $('upd').textContent='불러오는 중';rows=[];
+  const sido=S.sido,from=daysAgo(365);
+  try{
+    for(let off=0;off<30000;off+=1000){
+      const part=await api(`lead_stores?select=id,name,date,uptae,tel,addr,sgg,area&sido=eq.${encodeURIComponent(sido)}&date=gte.${from}&order=date.desc&limit=1000&offset=${off}`);
+      rows.push(...part);if(part.length<1000)break;
+    }
+    const st=await api('lead_state?select=id,st,memo&limit=50000');state=new Map(st.map(x=>[x.id,x]));
+    const m=await api('lead_meta?select=v&k=eq.last');
+    $('upd').textContent=m[0]?'자동 업데이트 '+m[0].v.at:'첫 자동 수집 대기 중';
+    $('collect').textContent=m[0]?`마지막 수집 ${m[0].v.at} · 받은 ${fmt(m[0].v.received||0)}건 · 저장 ${fmt(m[0].v.saved||0)}건`+(m[0].v.done?' · 완료':' · 이어서 수집 중'):'아직 수집 기록이 없다';
+  }catch(e){$('upd').textContent='데이터를 불러오지 못했다';$('collect').textContent=String(e.message||e)}
+  rows=rows.filter(r=>!S.ex.some(x=>x&&(r.uptae||'').includes(x)));
+  rows.forEach(r=>{const s=state.get(r.id);r.st=s?.st||S.st[0];r.memo=s?.memo||'';r.ch=chainOf(r.name);r.days=r.date?Math.round((today()-new Date(r.date+'T00:00'))/864e5):999;r.tables=r.area?Math.max(1,Math.round(r.area/S.per)):null;r.score=score(r)});
+  $('total').textContent=fmt(rows.length);fillFilters();renderToday();renderList();renderArea();
+}
+function chainOf(n){const l=n.toLowerCase();if(S.chain.some(k=>k&&l.includes(k.toLowerCase())))return 2;if(/\s\S{1,8}점$/.test(n)||/\S+(본점|직영점)$/.test(n))return 1;return 0}
+function score(r){let s=S.up[r.uptae]??8;s+=r.area?Math.min(30,r.area/4):8;s+=Math.max(0,25-r.days/3);if(!r.ch)s+=10;if(r.tel)s+=5;return Math.round(s)}
+function card(r){
+  const tel=(r.tel||'').replace(/[^\d]/g,''),sms=S.sms.replace(/\{상호\}/g,r.name);
+  return `<div class="card st-${esc(r.st)}" data-id="${esc(r.id)}">
+<div class="n"><span>${esc(r.name)}</span><i>${r.score}점</i></div>
+<div>${r.days<=S.newDays?'<span class="tag new">신규</span>':''}<span class="tag">${esc(r.uptae)}</span>${r.ch?`<span class="tag chain">${r.ch===2?'체인':'체인 의심'}</span>`:''}</div>
+<div class="big">${r.area?`면적 ${fmt(r.area)}㎡ · 예상 테이블 약 ${r.tables}개`:'면적 정보 없음'}</div>
+<div class="meta">오픈 ${esc(r.date||'미상')} (D+${r.days})</div>
+<div class="meta">${esc(r.addr)}${r.tel?' · '+esc(r.tel):''}</div>
+<div class="row"><a class="btn fill${tel?'':' off'}" href="tel:${tel}">${tel?'전화':'전화 없음'}</a><a class="btn${tel?'':' off'}" href="sms:${tel}?body=${encodeURIComponent(sms)}">문자</a><a class="btn" href="https://map.naver.com/p/search/${encodeURIComponent(r.name+' '+(r.sgg||''))}" target="_blank" rel="noopener">지도</a></div>
+<select data-f="st">${S.st.map(s=>`<option${s===r.st?' selected':''}>${esc(s)}</option>`).join('')}</select>
+<textarea data-f="memo" placeholder="메모">${esc(r.memo)}</textarea></div>`;
+}
+function renderToday(){const t=rows.filter(r=>r.st===S.st[0]&&r.days<=60).sort((a,b)=>b.score-a.score).slice(0,S.today);$('todayN').textContent=t.length;$('todayList').innerHTML=t.length?t.map(card).join(''):'<div class="empty">'+(rows.length?'연락할 신규 매장이 없다':'첫 자동 수집을 기다리는 중이다')+'</div>'}
+const uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y,'ko'));
+function opts(el,vals,first){const c=el.value;el.innerHTML=`<option value="">${first}</option>`+vals.map(v=>`<option${v===c?' selected':''}>${esc(v)}</option>`).join('')}
+function fillFilters(){opts($('fSgg'),uniq(rows.map(r=>r.sgg)),'전체 시군구');opts($('fUptae'),uniq(rows.map(r=>r.uptae)),'전체 업종');opts($('fSt'),S.st,'전체 단계')}
+function filt(){const per=+$('fPeriod').value,sg=$('fSgg').value,up=$('fUptae').value,st=$('fSt').value,ch=$('fChain').value,q=$('fQ').value.trim(),so=$('fSort').value;
+  return rows.filter(r=>(!per||r.days<=per)&&(!sg||r.sgg===sg)&&(!up||r.uptae===up)&&(!st||r.st===st)&&(ch===''||(ch==='1'?r.ch>0:r.ch===0))&&(!q||r.name.includes(q)||(r.addr||'').includes(q)))
+  .sort(so==='date'?(a,b)=>a.days-b.days:so==='area'?(a,b)=>(b.area||0)-(a.area||0):(a,b)=>b.score-a.score)}
+function renderList(){view=filt();shown=0;$('cnt').textContent=fmt(view.length);$('list').innerHTML=view.length?'':'<div class="empty">조건에 맞는 매장이 없다</div>';more()}
+function more(){const p=view.slice(shown,shown+PAGE);$('list').insertAdjacentHTML('beforeend',p.map(card).join(''));shown+=p.length;$('btnMore').hidden=shown>=view.length}
+async function renderArea(){
+  const per=+$('aPeriod').value||3650,all=$('aScope').value==='all';
+  try{const d=await api('rpc/lead_region_counts',{method:'POST',body:JSON.stringify({p_from:daysAgo(per),p_sido:all?null:S.sido})});
+    const mx=d[0]?.n||1;$('areaT').innerHTML=d.length?d.map(x=>`<tr class="click" data-k="${esc(x.region)}"><td>${esc(x.region||'주소 없음')}</td><td class="num">${fmt(x.n)}</td><td><div class="bar" style="width:${x.n/mx*100}%"></div></td></tr>`).join(''):'<tr><td colspan="3" class="empty">데이터가 없다</td></tr>'}
+  catch(e){$('areaT').innerHTML='<tr><td colspan="3" class="empty">불러오지 못했다</td></tr>'}
+}
+async function saveState(r){try{await api('lead_state',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:r.id,st:r.st,memo:r.memo,updated_at:new Date().toISOString()})})}catch(e){alertBox('저장 실패: '+e.message)}}
+function alertBox(t){$('upd').textContent=t}
+function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));scrollTo(0,0)}
+function setForm(){$('setSms').value=S.sms;$('setUp').value=Object.entries(S.up).map(([k,v])=>k+':'+v).join(', ');$('setEx').value=S.ex.join(', ');$('setChain').value=S.chain.join(', ');$('setSt').value=S.st.join(', ');$('setToday').value=S.today;$('setNew').value=S.newDays;$('setPer').value=S.per}
+async function keyStatus(){try{const k=await api('rpc/lead_key_status',{method:'POST',body:'{}'});$('keySt').innerHTML=k.registered?'<span class="ok">등록됨</span>':'<span class="err">아직 등록 안 됨</span>'}catch(e){$('keySt').textContent='확인하지 못했다'}}
+function exportCSV(){const c=[['상호','name'],['업종','uptae'],['점수','score'],['면적','area'],['예상테이블','tables'],['오픈일','date'],['전화','tel'],['주소','addr'],['단계','st'],['메모','memo']];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv='\uFEFF'+c.map(x=>q(x[0])).join(',')+'\n'+view.map(r=>c.map(x=>q(r[x[1]])).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='신규매장_'+ymd(today())+'.csv';document.body.appendChild(a);a.click();a.remove()}
+
+/* 이벤트 */
+$('sido').innerHTML=SIDO.map(s=>`<option${s===S.sido?' selected':''}>${s}</option>`).join('');
+$('sido').onchange=()=>{S.sido=$('sido').value;saveS();loadRows()};
+const P=[[7,'최근 7일 오픈'],[30,'최근 30일 오픈'],[90,'최근 90일 오픈'],[180,'최근 180일 오픈'],[0,'1년 전체']];
+$('fPeriod').innerHTML=P.map(([v,t])=>`<option value="${v}"${v===90?' selected':''}>${t}</option>`).join('');$('aPeriod').innerHTML=$('fPeriod').innerHTML;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+['fPeriod','fSgg','fUptae','fSt','fChain','fSort'].forEach(i=>$(i).onchange=renderList);
+let qt;$('fQ').oninput=()=>{clearTimeout(qt);qt=setTimeout(renderList,250)};
+$('aPeriod').onchange=renderArea;$('aScope').onchange=renderArea;
+$('areaT').onclick=e=>{const tr=e.target.closest('tr[data-k]');if(!tr)return;if($('aScope').value==='all'){S.sido=tr.dataset.k;$('sido').value=S.sido;saveS();loadRows()}else{$('fSgg').value=tr.dataset.k;renderList();tab('list')}};
+$('btnMore').onclick=more;$('btnExport').onclick=exportCSV;
+document.addEventListener('change',e=>{const f=e.target.dataset.f,c=e.target.closest('.card');if(!f||!c)return;const r=rows.find(x=>x.id===c.dataset.id);if(!r)return;r[f]=e.target.value;if(f==='st')document.querySelectorAll(`.card[data-id="${CSS.escape(r.id)}"]`).forEach(x=>x.className='card st-'+r.st);saveState(r)});
+$('btnKey').onclick=async()=>{const v=$('keyIn').value.trim();if(!v)return;$('btnKey').disabled=true;try{const ok=await api('rpc/lead_set_key',{method:'POST',body:JSON.stringify({p_key:v})});$('keyIn').value='';$('keySt').innerHTML=ok?'<span class="ok">등록됐다. 15분 안에 자동 수집이 시작된다</span>':'<span class="err">키 형식이 맞지 않다</span>'}catch(e){$('keySt').innerHTML='<span class="err">등록 실패</span>'}$('btnKey').disabled=false};
+$('btnSave').onclick=()=>{const sp=v=>v.split(/[,\n]/).map(s=>s.trim()).filter(Boolean);S.sms=$('setSms').value.trim()||DEF.sms;
+  const up={};sp($('setUp').value).forEach(x=>{const i=x.lastIndexOf(':');if(i>0)up[x.slice(0,i).trim()]=+x.slice(i+1)||0});S.up=Object.keys(up).length?up:DEF.up;
+  S.ex=sp($('setEx').value);S.chain=sp($('setChain').value);const st=sp($('setSt').value);if(st.length)S.st=st;S.today=+$('setToday').value||10;S.newDays=+$('setNew').value||30;S.per=+$('setPer').value||8;
+  saveS();loadRows();$('btnSave').textContent='저장됐다';setTimeout(()=>$('btnSave').textContent='설정 저장',1500)};
+setForm();keyStatus();loadRows();setInterval(loadRows,30*60*1000);
+}
+</script>
+</body>
+</html>
