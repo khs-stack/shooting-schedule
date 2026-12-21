@@ -103,7 +103,7 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--main-l)}
   <div class="box">
     <h2>공공데이터 인증키</h2>
     <div id="keySt" class="meta">확인 중</div>
-    <label>공공데이터포털 마이페이지의 일반 인증키(Decoding)를 붙여넣는다<input id="keyIn" type="password" autocomplete="off"></label>
+    <label>공공데이터포털 마이페이지의 일반 인증키를 붙여넣는다<input id="keyIn" type="password" autocomplete="off"></label>
     <button id="btnKey">인증키 등록</button>
   </div>
   <div class="box">
@@ -140,7 +140,7 @@ const DEF={sms:'안녕하세요, {상호} 사장님. 오픈 준비로 바쁘신 
   st:['미접촉','연락함','상담','견적','계약','제외'],today:10,newDays:30,per:8,sido:'부산광역시'};
 let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem(SKEY)||'{}')}}catch(e){}
 const saveS=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
-const SIDO=['서울특별시','부산광역시','대구광역시','인천광역시','광주광역시','대전광역시','울산광역시','세종특별자치시','경기도','강원특별자치도','충청북도','충청남도','전북특별자치도','전라남도','경상북도','경상남도','제주특별자치도'];
+const SIDO=['서울특별시','부산광역시','대구광역시','인천광역시','대전광역시','울산광역시','세종특별자치시','경기도','강원특별자치도','충청북도','충청남도','전북특별자치도','전남광주통합특별시','경상북도','경상남도','제주특별자치도'];
 let rows=[],state=new Map(),view=[],shown=0;const PAGE=60;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
@@ -204,7 +204,8 @@ function exportCSV(){const c=[['상호','name'],['업종','uptae'],['점수','sc
   const csv='\uFEFF'+c.map(x=>q(x[0])).join(',')+'\n'+view.map(r=>c.map(x=>q(r[x[1]])).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='신규매장_'+ymd(today())+'.csv';document.body.appendChild(a);a.click();a.remove()}
 
 /* 이벤트 */
-$('sido').innerHTML=SIDO.map(s=>`<option${s===S.sido?' selected':''}>${s}</option>`).join('');
+function fillSido(list){const l=list&&list.length?list:SIDO;if(!l.includes(S.sido))l.unshift(S.sido);$('sido').innerHTML=l.map(s=>`<option${s===S.sido?' selected':''}>${esc(s)}</option>`).join('')}
+fillSido();api('rpc/lead_region_counts',{method:'POST',body:JSON.stringify({p_from:'2000-01-01',p_sido:null})}).then(d=>{const l=d.map(x=>x.region).filter(Boolean).sort((a,b)=>a.localeCompare(b,'ko'));if(l.length)fillSido(l)}).catch(()=>{});
 $('sido').onchange=()=>{S.sido=$('sido').value;saveS();loadRows()};
 const P=[[7,'최근 7일 오픈'],[30,'최근 30일 오픈'],[90,'최근 90일 오픈'],[180,'최근 180일 오픈'],[0,'1년 전체']];
 $('fPeriod').innerHTML=P.map(([v,t])=>`<option value="${v}"${v===90?' selected':''}>${t}</option>`).join('');$('aPeriod').innerHTML=$('fPeriod').innerHTML;
