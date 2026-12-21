@@ -577,7 +577,7 @@ function renderLogin(err = "") {
     <label>비밀번호<input name="p" type="password" autocomplete="current-password" required></label>
     <div class="err">${h(err)}</div>
     <button class="btn brand" type="submit">로그인</button>
-    <p style="font-size:.8em">비밀번호를 모르면 메뉴잇 담당자에게 문의해 주세요.</p></form></div>`;
+    <p style="font-size:.8em">비밀번호를 모르면 메뉴잇 담당자에게 문의해 주세요.</p><p style="font-size:.85em;margin:0"><a href="partner-guide.html" style="font-weight:700">처음이면 사용법 보기</a></p></form></div>`;
   $("#lf").onsubmit = async (e) => {
     e.preventDefault(); const f = e.target, b = f.querySelector("button"); b.disabled = true; b.textContent = "확인 중…";
     try {
@@ -751,11 +751,11 @@ window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); inst
 window.addEventListener("appinstalled", () => { installEvt = null; try { toast("홈 화면에 설치했어요."); render(); } catch {} });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("partner-sw.js").catch(() => {});
 function installBox() {
-  if (isStandalone()) return `<section class="set" style="margin-top:14px"><h3>앱 설치</h3><p class="foot" style="margin:0;text-align:left">홈 화면 앱으로 쓰는 중이에요.</p></section>`;
+  if (isStandalone()) return `<section class="set" style="margin-top:14px"><h3>앱 설치</h3><p class="foot" style="margin:0;text-align:left">홈 화면 앱으로 쓰는 중이에요. <a href="partner-guide.html" style="color:var(--sky);font-weight:700">사용법 보기</a></p></section>`;
   const how = installEvt ? `<button class="btn go sm" data-act="install">홈 화면에 앱 설치</button>`
     : isIOS ? `<ol class="howto"><li>사파리에서 이 화면을 열어 주세요</li><li>아래쪽 <b>공유</b> 버튼(네모에 위 화살표)을 눌러 주세요</li><li><b>홈 화면에 추가</b> → <b>추가</b></li></ol>`
     : `<ol class="howto"><li>크롬에서 이 화면을 열어 주세요</li><li>오른쪽 위 <b>⋮</b> 메뉴를 눌러 주세요</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 눌러 주세요</li></ol>`;
-  return `<section class="set" style="margin-top:14px"><h3>휴대폰 홈 화면에 앱으로 설치</h3>${how}<p class="foot" style="margin:6px 0 0;text-align:left">설치하면 바탕화면 아이콘으로 바로 열려요.</p></section>`;
+  return `<section class="set" style="margin-top:14px"><h3>휴대폰 홈 화면에 앱으로 설치</h3>${how}<p class="foot" style="margin:6px 0 0;text-align:left">설치하면 바탕화면 아이콘으로 바로 열려요. <a href="partner-guide.html#install" style="color:var(--sky);font-weight:700">그림으로 보는 사용법</a></p></section>`;
 }
 const instLine = (j) => Object.entries(j.install_items || {}).filter(([, v]) => v && (v.qty || v.method)).map(([k, v]) => `${k} ${v.qty || ""}${v.method ? "(" + v.method + ")" : ""}`.trim()).join(" · ");
 function itemsBox(j) {

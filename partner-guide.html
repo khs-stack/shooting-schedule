@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f26b1d">
+<title>메뉴잇 파트너 앱 사용법</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#ffffff; --soft:#f6f6f4; --line:#e6e6e2; --ink:#16181d; --ink2:#4b505a; --ink3:#80858f;
+  --brand:#f26b1d; --brand-ink:#ffffff; --brand-soft:#fff1e8;
+  --r:12px; --w:640px;
+  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
+body{font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 16px 48px}
+header{padding:22px 0 14px;border-bottom:2px solid var(--ink)}
+header .row{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:var(--r);background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+h1{margin:0;font-size:23px;letter-spacing:-.02em}
+.url{margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 18px;border-radius:var(--r);border:2px solid var(--brand);background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.line{background:var(--bg);color:var(--brand)}
+nav.toc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 4px}
+nav.toc a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;font-weight:600;font-size:16px}
+nav.toc a b{color:var(--brand);margin-right:6px}
+section{padding:22px 0 6px;border-bottom:1px solid var(--line)}
+h2{margin:0 0 12px;font-size:20px;display:flex;align-items:baseline;gap:8px}
+h2 b{color:var(--brand);font-size:22px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+ol.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+ol.steps li > div{padding-top:2px}
+.key{display:inline-block;padding:0 7px;border:1.5px solid var(--ink);border-radius:6px;font-weight:700;font-size:15px;line-height:24px;white-space:nowrap;background:var(--bg)}
+.key.o{border-color:var(--brand);color:var(--brand)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.tabs button{height:46px;border:0;background:var(--bg);font:inherit;font-weight:700;color:var(--ink2);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.pane[hidden]{display:none}
+.note{margin:12px 0 0;padding:12px 14px;background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:0 var(--r) var(--r) 0;font-size:16px}
+.note b{color:var(--brand)}
+svg.ic{width:20px;height:20px;vertical-align:-4px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.flow{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.flow li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.flow li:first-child{border-top:0}
+.flow li > span{width:30px;height:30px;border-radius:50%;border:2px solid var(--brand);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:15px}
+.flow li > div > b{display:block}
+.flow li small{color:var(--ink2);font-size:15.5px}
+table.tabs-map{width:100%;border-collapse:collapse;font-size:16px}
+table.tabs-map td{padding:9px 4px;border-top:1px solid var(--line);vertical-align:top}
+table.tabs-map td:first-child{width:96px;font-weight:700;white-space:nowrap}
+footer{padding:22px 0 0;color:var(--ink3);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media (min-width:600px){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="row"><div class="logo">M</div><h1>메뉴잇 파트너 앱 사용법</h1></div>
+    <div class="url"><a class="btn" href="partner.html">파트너 앱 열기</a><button class="btn line" type="button" id="copy">앱 주소 복사</button></div>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <a href="#install"><b>1</b>휴대폰에 설치</a>
+    <a href="#login"><b>2</b>로그인</a>
+    <a href="#first"><b>3</b>처음 할 일</a>
+    <a href="#work"><b>4</b>일하는 순서</a>
+    <a href="#tabs"><b>5</b>아래 메뉴</a>
+    <a href="#help"><b>6</b>문제가 생기면</a>
+  </nav>
+
+  <section id="install">
+    <h2><b>1</b>휴대폰 바탕화면에 설치</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="t-and" aria-selected="true" aria-controls="p-and">안드로이드 (갤럭시)</button>
+      <button type="button" role="tab" id="t-ios" aria-selected="false" aria-controls="p-ios">아이폰</button>
+    </div>
+    <div class="pane" id="p-and" role="tabpanel" aria-labelledby="t-and">
+      <ol class="steps">
+        <li><div><span class="key">크롬</span> 앱으로 <b>파트너 앱 주소</b>를 연다.</div></li>
+        <li><div>오른쪽 위 <span class="key">⋮</span> 를 누른다.</div></li>
+        <li><div><span class="key o">홈 화면에 추가</span> 또는 <span class="key o">앱 설치</span> 를 누른다.</div></li>
+        <li><div><span class="key">설치</span> 를 누르면 바탕화면에 <b>메뉴잇 파트너</b> 아이콘이 생긴다.</div></li>
+      </ol>
+      <p class="note">화면 아래에 <b>설치</b> 버튼이 바로 뜨면 그걸 눌러도 된다.</p>
+    </div>
+    <div class="pane" id="p-ios" role="tabpanel" aria-labelledby="t-ios" hidden>
+      <ol class="steps">
+        <li><div><span class="key">사파리</span> 로 <b>파트너 앱 주소</b>를 연다. 카톡 안에서 열렸으면 오른쪽 아래 <span class="key">사파리로 열기</span>.</div></li>
+        <li><div>아래쪽 <span class="key"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> 공유</span> 버튼을 누른다.</div></li>
+        <li><div>목록을 내려서 <span class="key o">홈 화면에 추가</span> 를 누른다.</div></li>
+        <li><div>오른쪽 위 <span class="key">추가</span> 를 누르면 바탕화면에 아이콘이 생긴다.</div></li>
+      </ol>
+      <p class="note">크롬이나 카톡 브라우저에서는 설치가 안 된다. <b>꼭 사파리</b>로 연다.</p>
+    </div>
+  </section>
+
+  <section id="login">
+    <h2><b>2</b>로그인</h2>
+    <ol class="steps">
+      <li><div><b>이름</b> 칸에 본인 이름을 쓴다. (예: 홍길동)</div></li>
+      <li><div><b>비밀번호</b>는 메뉴잇 담당자에게 받은 것을 쓴다.</div></li>
+      <li><div>처음 로그인하면 <span class="key">Settings</span> → <b>비밀번호 변경</b>에서 내 비밀번호로 바꾼다.</div></li>
+    </ol>
+    <p class="note">비밀번호를 여러 번 틀리면 <b>10분 동안 잠긴다.</b> 바로 풀어야 하면 담당자에게 연락한다.</p>
+  </section>
+
+  <section id="first">
+    <h2><b>3</b>처음 한 번만 할 일</h2>
+    <ol class="steps">
+      <li><div><span class="key">Settings</span> 에서 <b>연락처</b>와 <b>활동 지역</b>을 적는다.</div></li>
+      <li><div><b>출발지 (집주소)</b>를 적는다. 매장까지 거리가 자동으로 계산되고, 멀면 거리비가 붙는다.</div></li>
+      <li><div><b>지급 계좌</b>를 적는다. 월 정산 지급에 쓰이고 관리자만 본다.</div></li>
+      <li><div><span class="key o">설정 저장</span> 을 누른다.</div></li>
+    </ol>
+  </section>
+
+  <section id="work">
+    <h2><b>4</b>일하는 순서</h2>
+    <ol class="flow">
+      <li><span>1</span><div><b>배정 확인</b><small>새 매장이 배정되면 <span class="key">DB</span> 목록에 나온다. 매장 주소·점주 연락처·설치 품목을 확인한다.</small></div></li>
+      <li><span>2</span><div><b>점주에게 연락하고 날짜 저장</b><small><span class="key">전화</span> 로 일정을 잡고 <span class="key o">날짜 저장</span>. 안내 문자는 <span class="key">고객 안내</span> 에서 복사해 보낸다.</small></div></li>
+      <li><span>3</span><div><b>방문</b><small><span class="key">길찾기</span> 를 누르면 네이버 지도가 열린다.</small></div></li>
+      <li><span>4</span><div><b>현장 체크리스트</b><small>항목을 모두 체크해야 <b>작업 완료</b>를 누를 수 있다.</small></div></li>
+      <li><span>5</span><div><b>사진 올리기 (시공)</b><small>완료 사진을 1장 이상 올린다. 최대 20장.</small></div></li>
+      <li><span>6</span><div><b>작업 완료 → 서명</b><small><span class="key o">작업 완료</span> 를 누르고 점주에게 휴대폰 화면에 서명을 받는다. 현장에서 못 받으면 <span class="key">서명 링크 보내기</span>.</small></div></li>
+      <li><span>7</span><div><b>정산 확인</b><small>월말에 <span class="key">Settlement</span> 에서 금액을 보고 맞으면 <span class="key o">정산 요청</span>, 다르면 <span class="key">수정 요청</span>.</small></div></li>
+    </ol>
+    <p class="note">추가 작업·주차비·톨비가 생기면 그 매장에서 <b>추가 정산 요청</b>을 남긴다. 점주에게 직접 돈을 받거나 약속하지 않는다.</p>
+  </section>
+
+  <section id="tabs">
+    <h2><b>5</b>아래 메뉴</h2>
+    <table class="tabs-map">
+      <tr><td>DB</td><td>배정받은 매장 목록. 방문 날짜 순으로 나온다.</td></tr>
+      <tr><td>Done</td><td>완료한 작업. 서명 대기 건도 여기서 본다.</td></tr>
+      <tr><td>My Stats</td><td>내 실적과 예상 수수료.</td></tr>
+      <tr><td>Settlement</td><td>월 정산 금액 확인·정산 요청.</td></tr>
+      <tr><td>Settings</td><td>내 정보·출발지·계좌·비밀번호·글자 크기·앱 설치.</td></tr>
+    </table>
+  </section>
+
+  <section id="help">
+    <h2><b>6</b>문제가 생기면</h2>
+    <ol class="steps">
+      <li><div>매장이 닫혀 있거나 점주 연락이 안 되면 <span class="key">현장 메모</span> 에 남긴다. 관리자가 바로 본다.</div></li>
+      <li><div>점주가 취소를 원하면 <span class="key">현장 메모</span> → <b>취소 요청</b>에 사유를 적는다.</div></li>
+      <li><div>앱이 이상하면 앱을 완전히 껐다가 다시 연다. 그래도 안 되면 담당자에게 연락한다.</div></li>
+    </ol>
+  </section>
+
+  <footer>주식회사 메뉴잇</footer>
+</div>
+<script>
+(function () {
+  var app = new URL("partner.html", location.href).href;
+  var copy = document.getElementById("copy");
+  copy.addEventListener("click", function () {
+    var done = function () { copy.textContent = "복사했다"; setTimeout(function () { copy.textContent = "앱 주소 복사"; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(app).then(done, function () { prompt("앱 주소", app); });
+    else prompt("앱 주소", app);
+  });
+  var tabs = [["t-and", "p-and"], ["t-ios", "p-ios"]];
+  function pick(i) { tabs.forEach(function (t, k) { document.getElementById(t[0]).setAttribute("aria-selected", String(k === i)); document.getElementById(t[1]).hidden = k !== i; }); }
+  tabs.forEach(function (t, i) { document.getElementById(t[0]).addEventListener("click", function () { pick(i); }); });
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) pick(1);
+})();
+</script>
+</body>
+</html>
