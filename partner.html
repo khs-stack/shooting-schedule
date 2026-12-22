@@ -100,6 +100,18 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .note.sp{background:#fff6e0}.note.sp b{color:var(--amber)}
 .note.cx{background:var(--alert-soft)}.note.cx b{color:var(--alert)}
 .howto{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92em;line-height:1.5}
+details.man{background:var(--card);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+details.man summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:15px 16px;font-size:1.02em}
+details.man summary::-webkit-details-marker{display:none}
+details.man summary b{flex:1;min-width:0}
+details.man[open] summary{border-bottom:1px solid var(--line)}
+.mpart{font-size:.75em;font-weight:700;color:var(--ink3);flex:none}.mnew{font-size:.72em;font-weight:800;color:#fff;background:var(--brand);border-radius:6px;padding:1px 7px;flex:none}
+.mbody{padding:14px 16px;display:grid;gap:14px}
+.mtext{margin:0;white-space:pre-wrap;line-height:1.65}
+.mm{margin:0;display:grid;gap:6px}.mm img,.mm video{width:100%;border-radius:10px;display:block;background:#000}
+.mcap{margin:0;font-size:.88em;color:var(--ink2)}
+.mchips{margin:0 4px 12px;display:flex;gap:6px;flex-wrap:wrap}.mchips .btn,.btn.mrl{width:auto;flex:none;padding:0 16px;height:40px}.btn.mrl{margin-left:auto}
+.ytw{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .items{border:1px solid var(--line,#e5e7e1);border-radius:12px;overflow:hidden;font-size:.86em}
 .items .ih{display:flex;justify-content:space-between;padding:8px 12px;background:#f1f5fb;font-weight:700;font-size:.92em;color:var(--sky)}
 .items table{width:100%;border-collapse:collapse}.items td{padding:7px 12px;border-top:1px solid var(--line,#e5e7e1)}
@@ -265,7 +277,7 @@ const PARTS = ["시공", "촬영"];
 const SETL_L = { 작성: "작성 중", 확인요청: "확인 필요", 파트너확인: "정산 요청함", 이의제기: "수정 요청함", 기안완료: "지급 준비", 지급완료: "지급 완료" };
 const PDEF = {
   "login.title": "메뉴잇 파트너", "login.sub": "배정받은 매장을 확인하고, 현장에서 바로 완료와 서명까지.",
-  "nav.db": "DB", "nav.done": "Done", "nav.stat": "My Stats", "nav.setl": "Settlement", "nav.set": "Settings",
+  "nav.db": "DB", "nav.done": "Done", "nav.stat": "My Stats", "nav.setl": "Settlement", "nav.set": "Settings", "nav.man": "매뉴얼",
   "band.today": "곳 오늘", "band.next": "다음 방문", "step.1": "날짜 저장", "step.2": "작업 완료", "step.3": "서명",
   "btn.date": "날짜 저장", "btn.done": "확인서 받고 완료", "btn.redate": "방문 날짜 변경 저장", "btn.sign": "현장 서명", "btn.signlink": "서명 링크 보내기",
   "q.map": "길찾기", "q.call": "전화", "q.msg": "스크립트", "q.report": "현장 메모", "note.env": "설치 환경", "note.sp": "특이사항", "note.req": "작업 요청",
@@ -483,6 +495,7 @@ const DEFAULT_MSG = {
 const CHECK = new Proxy({}, { get: (_, k) => ((UI.checklists || {})[k] && UI.checklists[k].length ? UI.checklists[k] : CHECK_DEF[k]) });
 const MSG_LABEL = { customer_scheduled: "일정 확정 안내", customer_done: "작업 완료 안내", customer_sign: "확인서 서명 요청" };
 const ICON = {
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
   list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>', check: '<path d="M20 6 9 17l-5-5"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   won: '<path d="M3 7l4 10 3-7 2 0 3 7 4-10M2 11h20"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
   map: '<path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
@@ -599,7 +612,7 @@ async function load(first) {
     S.me = r.me; S.jobs = r.jobs || []; S.fees = (f && f.fees) || []; S.setl = (st && st.items) || []; S.prof = pr && pr.ok ? pr : null; S.loadedAt = Date.now();
     if (S.prof && S.prof.ui) { UI = S.prof.ui || {}; store.set(UIK, JSON.stringify(UI)); }
     if (first && !store.get(FK) && S.prof?.settings?.dbRange) S.f.db.range = S.prof.settings.dbRange;
-    applyFont(); render(); ckMigrate();
+    applyFont(); render(); ckMigrate(); loadMan();
   } catch { if (first && !S.me) renderLogin("연결이 원활하지 않아요."); else toast("새로고침에 실패했어요. 연결을 확인해 주세요.", true); }
   finally { S.busy = false; }
 }
@@ -956,6 +969,35 @@ function viewSetl() {
     : `<div class="empty"><b>정산 내역이 아직 없어요</b>월말에 관리자가 마감하면 여기서 금액을 확인해요.</div>`}
     ${feeTbl}`;
 }
+/* ───── 매뉴얼 (관리자가 올린 사진·영상·설명) ───── */
+const MK = "menuit_partner_manual_seen_v1";
+const ytEmbed = (id) => `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&playsinline=1`;
+async function loadMan(force) {
+  if (S.manBusy || (S.man && !force)) return;
+  S.manBusy = true;
+  try { const r = await rpc("partner_manuals", { p_token: S.token }); if (r && r.ok) S.man = r.items || []; else if (r && r.error === "auth") return authFail(); else S.manErr = true; }
+  catch { S.manErr = true; } finally { S.manBusy = false; }
+  render();
+}
+function manNew() { if (!S.man) return 0; const seen = store.get(MK); return S.man.filter((m) => !seen || m.updated_at > seen).length; }
+function manMedia(x) {
+  const cap = x.caption ? `<p class="mcap">${h(x.caption)}</p>` : "";
+  if (x.type === "image") return `<figure class="mm"><a href="${h(x.url)}" target="_blank" rel="noopener"><img src="${h(x.url)}" alt="${h(x.caption || "")}" loading="lazy"></a>${cap}</figure>`;
+  if (x.type === "video") return `<figure class="mm"><video src="${h(x.url)}" controls playsinline preload="metadata"></video>${cap}</figure>`;
+  if (x.type === "youtube" && x.yt) return `<figure class="mm"><div class="ytw"><iframe src="${h(ytEmbed(x.yt))}" title="${h(x.caption || "영상")}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${cap}</figure>`;
+  return "";
+}
+function viewMan() {
+  if (!S.man) { if (!S.manBusy) loadMan(); return `<div class="h2">${h(PL("nav.man"))}</div><div class="empty">${S.manErr ? "불러오지 못했어요. 아래로 당기거나 다시 열어 주세요." : "불러오는 중…"}</div>`; }
+  const seen = store.get(MK); store.set(MK, new Date().toISOString());
+  const parts = ["전체", ...new Set(S.man.map((m) => m.part))], f = parts.includes(S.manF) ? S.manF : "전체", list = S.man.filter((m) => f === "전체" || m.part === f);
+  return `<div class="h2" style="display:flex;align-items:center;gap:8px">${h(PL("nav.man"))}<button class="btn ghost sm mrl" data-act="manreload">${ic("refresh")}새로고침</button></div>
+    ${parts.length > 2 ? `<div class="mchips">${parts.map((p) => `<button class="btn sm ${p === f ? "brand" : "ghost"}" data-manf="${h(p)}">${h(p)}</button>`).join("")}</div>` : ""}
+    ${list.length ? list.map((m) => `<details class="man" ${list.length === 1 ? "open" : ""}><summary><b>${h(m.title)}</b>${!seen || m.updated_at > seen ? `<span class="mnew">새 글</span>` : ""}<span class="mpart">${h(m.part)}</span></summary>
+      <div class="mbody">${m.body ? `<p class="mtext">${h(m.body)}</p>` : ""}${(m.media || []).map(manMedia).join("")}</div></details>`).join("")
+      : `<div class="empty">아직 올라온 매뉴얼이 없어요.</div>`}
+    <p class="foot"><a href="partner-guide.html" style="color:var(--sky);font-weight:700">앱 사용법 (설치·로그인·일하는 순서)</a></p>`;
+}
 function viewSet() {
   const p = S.prof || {}, st = p.settings || {}, mine = st.messages || {}, part = (p.parts || [])[0] || "시공";
   return `<div class="h2">${h(PL("nav.set"))}</div>
@@ -992,12 +1034,12 @@ function viewSet() {
 }
 function nav() {
   const todo = S.jobs.filter((j) => j.status !== "완료").length, unsigned = S.jobs.filter((j) => j.status === "완료" && !j.signed).length, req = S.setl.filter((s) => s.status === "확인요청").length;
-  return `<nav class="tabs"><div class="in">${[["db", "list", PL("nav.db"), todo], ["done", "check", PL("nav.done"), unsigned], ["stat", "chart", PL("nav.stat"), 0], ["setl", "won", PL("nav.setl"), req], ["set", "gear", PL("nav.set"), 0]]
+  return `<nav class="tabs"><div class="in">${[["db", "list", PL("nav.db"), todo], ["done", "check", PL("nav.done"), unsigned], ["stat", "chart", PL("nav.stat"), 0], ["setl", "won", PL("nav.setl"), req], ["man", "book", PL("nav.man"), manNew()], ["set", "gear", PL("nav.set"), 0]]
     .map(([k, i, l, n]) => `<button class="${S.tab === k ? "on" : ""}" data-tab="${k}">${ic(i)}${h(l)}${n ? `<span class="n">${n}</span>` : ""}</button>`).join("")}</div></nav>`;
 }
 function render() {
   const keep = document.activeElement && document.activeElement.id, pos = keep && document.activeElement.selectionStart;
-  const views = { db: viewDB, done: viewDone, stat: viewStat, setl: viewSetl, set: viewSet };
+  const views = { db: viewDB, done: viewDone, stat: viewStat, setl: viewSetl, man: viewMan, set: viewSet };
   $("#app").innerHTML = (S.tab === "db" || S.tab === "done" ? band() : `<div style="height:env(safe-area-inset-top)"></div>`) + `<main class="wrap">${(views[S.tab] || viewDB)()}${S.tab !== "set" ? `<p class="foot">마지막 갱신 ${new Date(S.loadedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })}</p>` : ""}</main>` + nav();
   if (keep) { const el = document.getElementById(keep); if (el) { el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch {} } }
 }
@@ -1048,6 +1090,7 @@ document.addEventListener("change", (e) => {
 document.addEventListener("click", async (e) => {
   const nm = e.target.closest("[data-nmap]"); if (nm && isMobile) { e.preventDefault(); return openNaverMap(nm.dataset.nmap); }
   const jr = e.target.closest("[data-jump]"); if (jr) { S.f.view = "card"; saveF(); render(); const el = document.querySelector(`.tk[data-id="${jr.dataset.jump}"]`); if (el) el.scrollIntoView({ block: "center" }); return; }
+  const mf = e.target.closest("[data-manf]"); if (mf) { S.manF = mf.dataset.manf; render(); return; }
   const tab = e.target.closest("[data-tab]"); if (tab) { S.tab = tab.dataset.tab; render(); scrollTo(0, 0); return; }
   const fb = e.target.closest("[data-f]"); if (fb) { S.f[fb.dataset.f][fb.dataset.k] = fb.dataset.v; saveF(); render(); if (fb.dataset.keep) openFilter(fb.dataset.f); return; }
   const b = e.target.closest("[data-act]"); if (!b) return;
@@ -1058,6 +1101,7 @@ document.addEventListener("click", async (e) => {
   if (act === "scripts") return openScripts(null);
   if (act === "reload") { await load(); return toast("새로 불러왔어요."); }
   if (act === "logout") return logout();
+  if (act === "manreload") { S.man = null; S.manErr = false; render(); return loadMan(true); }
   if (act === "install") { if (installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); } return; }
   if (act === "fsheet") return openFilter(b.dataset.v);
   if (act === "freset") { const k = b.dataset.v; S.f[k] = { ...FDEF, range: S.f[k].range }; saveF(); render(); return openFilter(k); }

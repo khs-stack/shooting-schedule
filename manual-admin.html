@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f26b1d">
+<title>매뉴얼 편집</title>
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#fff;--soft:#f6f6f4;--line:#e3e3df;--ink:#16181d;--ink2:#4b505a;--ink3:#80858f;--brand:#f26b1d;--brand-soft:#fff1e8;--bad:#c8302a;--ok:#157a52;--r:12px;--font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
+body{font:17px/1.5 var(--font);-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 80px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 0 12px;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:5}
+h1{margin:0;font-size:22px;flex:1}
+.btn{height:44px;padding:0 16px;border-radius:var(--r);border:2px solid var(--brand);background:var(--brand);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.line{background:var(--bg);color:var(--brand)}.btn.gray{border-color:var(--line);background:var(--bg);color:var(--ink2)}
+.btn.bad{border-color:var(--bad);background:var(--bg);color:var(--bad)}
+.btn.sm{height:36px;padding:0 11px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.seg button{height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:var(--r);cursor:pointer;background:var(--bg);text-align:left;width:100%}
+.item:hover{border-color:var(--ink3)}
+.item b{font-size:18px}
+.item small{grid-column:1/-1;color:var(--ink3);font-size:15px}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--soft);font-size:14px;font-weight:700;color:var(--ink2);margin-right:6px}
+.tag.off{background:#fbe9e7;color:var(--bad)}.tag.p{background:var(--brand-soft);color:var(--brand)}
+.empty{padding:40px 10px;text-align:center;color:var(--ink3)}
+.msg{padding:12px 14px;border-radius:var(--r);margin:14px 0;font-weight:600}
+.msg.bad{background:#fbe9e7;color:var(--bad)}.msg.ok{background:#e2f3ea;color:var(--ok)}
+form{display:grid;gap:14px;margin-top:16px}
+label.f{display:grid;gap:6px;font-weight:700;font-size:15px;color:var(--ink2)}
+input[type=text],input[type=number],input[type=url],select,textarea{width:100%;height:48px;border:1.5px solid var(--line);border-radius:var(--r);padding:0 12px;font-size:16px;background:var(--bg)}
+textarea{height:auto;min-height:160px;padding:10px 12px;line-height:1.6;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr 110px;gap:10px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:var(--brand)}
+.media{display:grid;gap:10px}
+.m{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:10px;border:1.5px solid var(--line);border-radius:var(--r)}
+.m .pv{width:120px;height:90px;border-radius:8px;background:var(--soft);overflow:hidden;display:grid;place-items:center;font-weight:700;color:var(--ink3);font-size:14px}
+.m .pv img,.m .pv video{width:100%;height:100%;object-fit:cover}
+.m .ctl{display:grid;gap:6px;align-content:start}
+.m .ctl input{height:40px}
+.m .acts{display:flex;gap:6px;flex-wrap:wrap}
+.bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);width:0}
+.add{display:flex;gap:8px;flex-wrap:wrap}
+.yt{display:flex;gap:8px}.yt input{flex:1}
+.foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0));display:flex;gap:8px;flex-wrap:wrap}
+.foot .sp{flex:1}
+@media (max-width:560px){.row{grid-template-columns:1fr 1fr}.row label:last-child{grid-column:1/-1}.m{grid-template-columns:90px 1fr}.m .pv{width:90px;height:70px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1 id="ttl">매뉴얼 편집</h1><button class="btn" type="button" id="btnNew">새 매뉴얼</button></header>
+  <div id="main"><p class="empty">불러오는 중</p></div>
+</div>
+<script>
+{
+const FN = "https://fqkwokupgcxvcjsbuupb.supabase.co/functions/v1/manual-admin";
+const T = new URLSearchParams(location.search).get("t") || "";
+if (T) history.replaceState(null, "", location.pathname);
+const PARTS = ["공통", "시공", "촬영"];
+const S = { items: [], f: "전체", ed: null, busy: 0, msg: "" };
+const $ = (id) => document.getElementById(id);
+const h = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ERR = { ticket: "편집 주소가 만료됐다. 관리자 화면 → 매뉴얼 → ‘편집 화면 열기’를 다시 누른다.", title: "제목을 적는다.", type: "올릴 수 없는 파일이다. 사진(JPG·PNG·WEBP·GIF)이나 영상(MP4·MOV·WEBM)만 된다.", too_big: "50MB를 넘는 파일이다. 긴 영상은 유튜브에 ‘일부 공개’로 올리고 링크를 넣는다.", db: "저장하지 못했다. 다시 시도한다.", sign: "업로드 준비에 실패했다. 다시 시도한다." };
+async function api(body) {
+  const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: T, ...body }) });
+  const j = await r.json().catch(() => ({ ok: false, error: "net" }));
+  if (!j.ok && j.error === "ticket") { S.dead = true; render(); }
+  return j;
+}
+const errText = (e) => ERR[e] || "연결이 원활하지 않다. 다시 시도한다.";
+const ytId = (u) => (/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/.exec(u || "") || [])[1] || "";
+
+function render() {
+  const m = $("main");
+  $("btnNew").hidden = !!S.ed || !!S.dead;
+  if (S.dead) { m.innerHTML = `<p class="msg bad">${h(ERR.ticket)}</p>`; return; }
+  if (S.ed) return renderEd();
+  const list = S.items.filter((x) => S.f === "전체" || x.part === S.f);
+  m.innerHTML = `${S.msg ? `<p class="msg ok">${h(S.msg)}</p>` : ""}
+    <div class="seg">${["전체", ...PARTS].map((p) => `<button type="button" data-f="${p}" aria-pressed="${S.f === p}">${p} ${p === "전체" ? S.items.length : S.items.filter((x) => x.part === p).length}</button>`).join("")}</div>
+    <div class="list">${list.length ? list.map((x) => {
+      const n = (k) => (x.media || []).filter((y) => y.type === k).length;
+      return `<button type="button" class="item" data-open="${h(x.id)}"><b>${h(x.title)}</b><span>${x.active ? "" : `<span class="tag off">숨김</span>`}<span class="tag p">${h(x.part)}</span></span>
+        <small>순서 ${h(x.sort)} · 사진 ${n("image")} · 영상 ${n("video") + n("youtube")}</small></button>`;
+    }).join("") : `<p class="empty">아직 매뉴얼이 없다. ‘새 매뉴얼’을 누른다.</p>`}</div>`;
+}
+function pv(x) {
+  if (x.type === "image") return `<img alt="" src="${h(x.url)}" loading="lazy">`;
+  if (x.type === "video") return `<video src="${h(x.url)}#t=0.5" preload="metadata" muted playsinline></video>`;
+  if (x.type === "youtube") return `<img alt="" src="https://i.ytimg.com/vi/${h(x.yt || ytId(x.url))}/mqdefault.jpg">`;
+  return "";
+}
+function renderEd() {
+  const e = S.ed;
+  $("ttl").textContent = e.id ? "매뉴얼 수정" : "새 매뉴얼";
+  $("main").innerHTML = `${S.err ? `<p class="msg bad">${h(S.err)}</p>` : ""}<form id="fm">
+    <div class="row">
+      <label class="f">보이는 대상<select id="e_part">${PARTS.map((p) => `<option ${e.part === p ? "selected" : ""}>${p}</option>`).join("")}</select></label>
+      <label class="f">순서 (작을수록 위)<input type="number" id="e_sort" value="${h(e.sort)}" inputmode="numeric"></label>
+      <label class="f chk" style="align-self:end;height:48px"><input type="checkbox" id="e_active" ${e.active !== false ? "checked" : ""}>파트너에게 보임</label>
+    </div>
+    <label class="f">제목<input type="text" id="e_title" value="${h(e.title)}" maxlength="200" placeholder="예: 태블릿 거치대 설치 방법"></label>
+    <label class="f">설명<textarea id="e_body" placeholder="순서대로 적는다. 줄을 바꾸면 그대로 보인다.">${h(e.body)}</textarea></label>
+    <div class="f" style="font-weight:700;font-size:15px;color:var(--ink2)">사진 · 영상 (${e.media.length})</div>
+    <div class="media">${e.media.map((x, i) => `<div class="m">
+      <div class="pv">${x.up ? `${x.up}%` : pv(x)}</div>
+      <div class="ctl">${x.up != null ? `<div>${h(x.name || "")} 올리는 중</div><div class="bar"><i data-upi="${i}" style="width:${x.up}%"></i></div>`
+        : `<input type="text" data-cap="${i}" value="${h(x.caption || "")}" placeholder="설명 한 줄 (선택)">
+        <div class="acts"><span class="tag">${x.type === "image" ? "사진" : x.type === "video" ? "영상 파일" : "유튜브"}</span>
+          <button class="btn sm gray" type="button" data-mv="${i}" data-d="-1" ${i ? "" : "disabled"}>위로</button>
+          <button class="btn sm gray" type="button" data-mv="${i}" data-d="1" ${i < e.media.length - 1 ? "" : "disabled"}>아래로</button>
+          <button class="btn sm bad" type="button" data-rm="${i}">빼기</button></div>`}</div></div>`).join("")}</div>
+    <div class="add"><label class="btn line" for="e_file">사진·영상 올리기</label><input type="file" id="e_file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" multiple hidden></div>
+    <div class="yt"><input type="url" id="e_yt" placeholder="유튜브 링크 붙여넣기 (긴 영상)"><button class="btn line" type="button" id="btnYt">추가</button></div>
+    <div class="foot">
+      <button class="btn" type="submit" id="btnSave" ${S.busy ? "disabled" : ""}>${S.busy ? "올리는 중…" : "저장"}</button>
+      <button class="btn gray" type="button" id="btnCancel">닫기</button><span class="sp"></span>
+      ${e.id ? `<button class="btn bad" type="button" id="btnDel">삭제</button>` : ""}
+    </div></form>`;
+}
+function readForm() {
+  const e = S.ed; if (!e || !$("e_title")) return;
+  e.part = $("e_part").value; e.sort = $("e_sort").value; e.active = $("e_active").checked; e.title = $("e_title").value; e.body = $("e_body").value;
+  document.querySelectorAll("[data-cap]").forEach((c) => { const x = e.media[+c.dataset.cap]; if (x) x.caption = c.value; });
+}
+async function load(msg) {
+  const r = await api({ action: "list" }); if (!r.ok) { if (!S.dead) $("main").innerHTML = `<p class="msg bad">${h(errText(r.error))}</p>`; return; }
+  S.items = r.items || []; S.msg = msg || ""; render();
+}
+function upload(file) {
+  const e = S.ed, x = { type: file.type.startsWith("video/") ? "video" : "image", name: file.name, up: 0, caption: "" };
+  e.media.push(x); S.busy++; renderEd();
+  return api({ action: "sign", type: file.type, size: file.size }).then((s) => new Promise((ok) => {
+    if (!s.ok) { e.media.splice(e.media.indexOf(x), 1); S.err = errText(s.error); return ok(); }
+    const fd = new FormData(); fd.append("cacheControl", "3600"); fd.append("", file);
+    const xhr = new XMLHttpRequest(); xhr.open("PUT", s.upload);
+    xhr.upload.onprogress = (ev) => { if (!ev.lengthComputable) return; x.up = Math.round((ev.loaded / ev.total) * 100); const el = document.querySelector(`[data-upi="${e.media.indexOf(x)}"]`); if (el) { el.style.width = x.up + "%"; const pvEl = el.closest(".m").querySelector(".pv"); if (pvEl) pvEl.textContent = x.up + "%"; } };
+    xhr.onload = () => { if (xhr.status >= 200 && xhr.status < 300) { delete x.up; x.path = s.path; x.url = s.url; x.type = s.kind; } else { e.media.splice(e.media.indexOf(x), 1); S.err = xhr.status === 413 ? ERR.too_big : "업로드에 실패했다. 다시 시도한다."; } ok(); };
+    xhr.onerror = () => { e.media.splice(e.media.indexOf(x), 1); S.err = "업로드에 실패했다. 연결을 확인한다."; ok(); };
+    xhr.send(fd);
+  })).finally(() => { S.busy--; readForm(); renderEd(); });
+}
+document.addEventListener("click", async (ev) => {
+  const t = ev.target.closest("button,[data-open]"); if (!t) return;
+  if (t.id === "btnNew") { S.ed = { part: S.f !== "전체" ? S.f : "공통", sort: (S.items.reduce((a, x) => Math.max(a, x.sort || 0), 0) || 0) + 10, active: true, title: "", body: "", media: [] }; S.err = ""; return render(); }
+  if (t.dataset.f) { S.f = t.dataset.f; return render(); }
+  if (t.dataset.open) { const x = S.items.find((y) => y.id === t.dataset.open); S.ed = JSON.parse(JSON.stringify(x)); S.ed.media = S.ed.media || []; S.err = ""; return render(); }
+  if (!S.ed) return;
+  readForm();
+  if (t.id === "btnCancel") { if (S.busy) return; for (const x of S.ed.media) if (x.path && !S.items.some((y) => (y.media || []).some((z) => z.path === x.path))) api({ action: "discard", path: x.path }); S.ed = null; $("ttl").textContent = "매뉴얼 편집"; return render(); }
+  if (t.dataset.mv != null) { const i = +t.dataset.mv, j = i + +t.dataset.d, m = S.ed.media; [m[i], m[j]] = [m[j], m[i]]; return renderEd(); }
+  if (t.dataset.rm != null) { S.ed.media.splice(+t.dataset.rm, 1); return renderEd(); }
+  if (t.id === "btnYt") { const u = $("e_yt").value.trim(), id = ytId(u); if (!id) { S.err = "유튜브 영상 주소가 아니다."; return renderEd(); } S.err = ""; S.ed.media.push({ type: "youtube", url: u, yt: id, caption: "" }); return renderEd(); }
+  if (t.id === "btnDel") { if (t.dataset.armed !== "1") { t.dataset.armed = "1"; t.textContent = "한 번 더 누르면 삭제"; return; } const r = await api({ action: "delete", id: S.ed.id }); if (!r.ok) { S.err = errText(r.error); return renderEd(); } S.ed = null; $("ttl").textContent = "매뉴얼 편집"; return load("삭제했다."); }
+});
+document.addEventListener("change", (ev) => { if (ev.target.id === "e_file") { readForm(); S.err = ""; [...ev.target.files].forEach(upload); ev.target.value = ""; } });
+document.addEventListener("submit", async (ev) => {
+  ev.preventDefault(); readForm(); if (S.busy) return;
+  const e = S.ed; if (!e.title.trim()) { S.err = ERR.title; return renderEd(); }
+  S.busy++; renderEd();
+  const r = await api({ action: "save", m: { id: e.id, part: e.part, title: e.title, body: e.body, sort: e.sort, active: e.active, media: e.media } });
+  S.busy--;
+  if (!r.ok) { S.err = errText(r.error); return renderEd(); }
+  S.ed = null; $("ttl").textContent = "매뉴얼 편집"; load("저장했다. 파트너 앱 ‘매뉴얼’에 바로 보인다.");
+});
+if (!T) { S.dead = true; render(); } else load();
+}
+</script>
+</body>
+</html>
