@@ -107,6 +107,15 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--main-l)}
     <button id="btnKey">인증키 등록</button>
   </div>
   <div class="box">
+    <h2>카카오·네이버 검색 키</h2>
+    <div id="k2St" class="meta">확인 중</div>
+    <label>카카오 REST API 키 (카카오 개발자 &gt; 앱 &gt; 앱 키)<input id="kkIn" type="password" autocomplete="off"></label>
+    <button id="btnKk">카카오 키 등록</button>
+    <label style="margin-top:10px">네이버 Client ID<input id="nidIn" type="password" autocomplete="off"></label>
+    <label>네이버 Client Secret<input id="nsecIn" type="password" autocomplete="off"></label>
+    <button id="btnNv">네이버 키 등록</button>
+  </div>
+  <div class="box">
     <h2>문자 문구</h2>
     <label>{상호} 자리에 매장 이름이 들어간다<textarea id="setSms"></textarea></label>
     <h2>업종 점수</h2>
@@ -223,6 +232,12 @@ $('btnSave').onclick=()=>{const sp=v=>v.split(/[,\n]/).map(s=>s.trim()).filter(B
   saveS();loadRows();$('btnSave').textContent='저장됐다';setTimeout(()=>$('btnSave').textContent='설정 저장',1500)};
 setForm();keyStatus();loadRows();setInterval(loadRows,30*60*1000);
 }
+
+async function k2Status(){try{const k=await api('rpc/lead_secret_status',{method:'POST',body:'{}'});$('k2St').innerHTML='카카오 '+(k.kakao?'<span class="ok">등록됨</span>':'<span class="err">미등록</span>')+' / 네이버 '+(k.naver?'<span class="ok">등록됨</span>':'<span class="err">미등록</span>')}catch(e){$('k2St').textContent='확인하지 못했다'}}
+async function setSec(n,v){return api('rpc/lead_set_secret',{method:'POST',body:JSON.stringify({p_name:n,p_key:v})})}
+$('btnKk').onclick=async()=>{const v=$('kkIn').value.trim();if(!v)return;try{await setSec('kakao_rest',v);$('kkIn').value='';}catch(e){alertBox('등록 실패')}k2Status()};
+$('btnNv').onclick=async()=>{const a=$('nidIn').value.trim(),b=$('nsecIn').value.trim();if(!a||!b)return;try{await setSec('naver_id',a);await setSec('naver_secret',b);$('nidIn').value='';$('nsecIn').value='';}catch(e){alertBox('등록 실패')}k2Status()};
+k2Status();
 </script>
 </body>
 </html>
