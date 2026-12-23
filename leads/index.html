@@ -233,8 +233,8 @@ $('btnSave').onclick=()=>{const sp=v=>v.split(/[,\n]/).map(s=>s.trim()).filter(B
 setForm();keyStatus();loadRows();setInterval(loadRows,30*60*1000);
 async function k2Status(){try{const k=await api('rpc/lead_secret_status',{method:'POST',body:'{}'});$('k2St').innerHTML='카카오 '+(k.kakao?'<span class="ok">등록됨</span>':'<span class="err">미등록</span>')+' / 네이버 '+(k.naver?'<span class="ok">등록됨</span>':'<span class="err">미등록</span>')}catch(e){$('k2St').textContent='확인하지 못했다'}}
 async function setSec(n,v){return api('rpc/lead_set_secret',{method:'POST',body:JSON.stringify({p_name:n,p_key:v})})}
-$('btnKk').onclick=async()=>{const v=$('kkIn').value.trim();if(!v)return;try{await setSec('kakao_rest',v);$('kkIn').value='';}catch(e){alertBox('등록 실패')}k2Status()};
-$('btnNv').onclick=async()=>{const a=$('nidIn').value.trim(),b=$('nsecIn').value.trim();if(!a||!b)return;try{await setSec('naver_id',a);await setSec('naver_secret',b);$('nidIn').value='';$('nsecIn').value='';}catch(e){alertBox('등록 실패')}k2Status()};
+$('btnKk').onclick=async()=>{const v=$('kkIn').value.trim();if(!v){alertBox('키를 붙여넣지 않았다');return}try{await setSec('kakao_rest',v);$('kkIn').value='';alertBox('카카오 키 등록됐다')}catch(e){alertBox('등록 실패: '+e.message)}k2Status()};
+$('btnNv').onclick=async()=>{const a=$('nidIn').value.trim(),b=$('nsecIn').value.trim();if(!a&&!b){alertBox('키를 붙여넣지 않았다');return}try{if(a)await setSec('naver_id',a);if(b)await setSec('naver_secret',b);$('nidIn').value='';$('nsecIn').value='';alertBox(a&&b?'네이버 키 등록됐다':(a?'ID만 등록됐다. Secret도 넣어라':'Secret만 등록됐다. ID도 넣어라'))}catch(e){alertBox('등록 실패: '+e.message)}k2Status()};
 k2Status();
 }
 
